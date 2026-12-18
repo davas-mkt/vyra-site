@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Figtree";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 900;
+  src: url("./assets/fonts/figtree-latin-wght-normal.woff2") format("woff2-variations");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("./assets/fonts/inter-latin-wght-normal.woff2") format("woff2-variations");
+}
+
+@theme {
+  --font-display: "Figtree", system-ui, sans-serif;
+  --font-sans: "Figtree", system-ui, sans-serif;
+  --font-support: "Inter", system-ui, sans-serif;
+
+  /* Paleta Vyra (harmonizada 06/10) */
+  --color-floresta: #17241F;
+  --color-floresta-900: #0E1714;
+  --color-floresta-700: #24352E;
+  --color-azul: #215CA6;
+  --color-azul-700: #184A88;
+  --color-azul-300: #6F9BCB;
+  --color-papel: #F5F2EE;
+  --color-papel-50: #FAF8F5;
+  --color-areia: #E4DFD6;
+  --color-ceu: #B0CBE8;
+  --color-musgo: #4C5A54;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-floresta);
+    background-color: var(--color-papel-50);
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-papel-50);
+    overflow-x: hidden;
+  }
+  h1, h2, h3, h4, h5, h6, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.035em;
+  }
+  ::selection {
+    background: var(--color-azul);
+    color: var(--color-papel);
+  }
+  button, a, input, select { -webkit-tap-highlight-color: transparent; }
+}
+
+.font-support { font-family: var(--font-support); letter-spacing: 0; }
+
+/* 3D helpers */
+.perspective-1000 { perspective: 1000px; }
+.perspective-2000 { perspective: 2000px; }
+.transform-style-3d { transform-style: preserve-3d; }
+.backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+
+/* Cartão: dimensionamento interno por container (54 x 85,6 mm) */
+.vyra-card {
+  container-type: inline-size;
+  aspect-ratio: 54 / 85.6;
+}
+
+/* Hot stamping dourado (Multi) — o brilho segue a inclinação */
+.foil-gold {
+  background: linear-gradient(115deg, #a8864c 0%, #c9a86a 22%, #e8d29c 38%, #fff4d1 46%, #e8d29c 54%, #c9a86a 70%, #9c7c44 100%);
+  background-size: 260% 260%;
+  background-position: var(--foil-x, 50%) var(--foil-y, 50%);
+}
+.foil-idle { animation: foilIdle 6s ease-in-out infinite; }
+@keyframes foilIdle {
+  0%, 100% { --foil-x: 20%; background-position: 20% 30%; }
+  50% { background-position: 80% 70%; }
+}
+
+/* Brilho que atravessa os botões */
+.shine { position: relative; overflow: hidden; isolation: isolate; }
+.shine::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.35) 50%, transparent 65%);
+  transform: translateX(-120%);
+  transition: transform .8s cubic-bezier(.2,.8,.2,1);
+  z-index: 1;
+  pointer-events: none;
+}
+.shine:hover::after { transform: translateX(120%); }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--color-papel); }
+::-webkit-scrollbar-thumb { background: var(--color-areia); border-radius: 9999px; border: 2px solid var(--color-papel); }
+::-webkit-scrollbar-thumb:hover { background: var(--color-azul); }
+
+/* Textura de pontos sutil */
+.dot-grid {
+  background-image: radial-gradient(rgba(23, 36, 31, 0.07) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+.dot-grid-light {
+  background-image: radial-gradient(rgba(245, 242, 238, 0.07) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+/* Grão fotográfico leve sobre seções escuras */
+.grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .07;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Range slider da calculadora */
+.vyra-range { -webkit-appearance: none; appearance: none; background: transparent; }
+.vyra-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 30px; height: 30px; border-radius: 9px;
+  background: var(--color-azul);
+  border: 4px solid #fff;
+  box-shadow: 0 6px 18px rgba(33,92,166,.45);
+  transform: skewX(-29deg);
+  cursor: grab;
+  transition: transform .2s;
+}
+.vyra-range:active::-webkit-slider-thumb { transform: skewX(-29deg) scale(1.15); cursor: grabbing; }
+.vyra-range::-moz-range-thumb {
+  width: 26px; height: 26px; border-radius: 8px;
+  background: var(--color-azul); border: 4px solid #fff;
+  box-shadow: 0 6px 18px rgba(33,92,166,.45);
+  transform: skewX(-29deg);
+}
+
+/* Cursor customizado só em ponteiro fino */
+@media (pointer: fine) {
+  .has-custom-cursor, .has-custom-cursor * { cursor: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ===== Sistema de espaçamento e tipografia das seções (17/12) ===== */
+.section-y { padding-top: 88px; padding-bottom: 88px; }
+@media (min-width: 640px) { .section-y { padding-top: 112px; padding-bottom: 112px; } }
+@media (min-width: 1024px) { .section-y { padding-top: 136px; padding-bottom: 136px; } }
+
+/* bloco de abertura de cada seção: selo → título → subtítulo → conteúdo */
+.head-block { max-width: 760px; margin: 0 auto 56px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+@media (min-width: 640px) { .head-block { margin-bottom: 72px; } }
+
+.h-section {
+  font-family: var(--font-display, 'Figtree'), sans-serif;
+  font-weight: 700;
+  font-size: clamp(30px, 2.6vw + 14px, 48px);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.lead {
+  font-size: 17px;
+  line-height: 1.65;
+  color: #4C5A54;
+  max-width: 34rem;
+  margin-left: auto;
+  margin-right: auto;
+  text-wrap: pretty;
+}
+@media (min-width: 640px) { .lead { font-size: 18px; } }
