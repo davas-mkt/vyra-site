@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from 'react';
+import React, { useEffect, useCallback, useState } from 'react';
 import { AnimatePresence } from 'motion/react';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
@@ -18,8 +18,10 @@ import { LoginModal } from './components/LoginModal';
 import { EstablishmentModal } from './components/EstablishmentModal';
 import { FloatingActions } from './components/FloatingActions';
 import { CustomCursor, Preloader, ScrollProgress } from './components/fx';
+import { IntroVideo } from './components/IntroVideo';
 
 export default function App() {
+  const [introDone, setIntroDone] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const [isLoginOpen, setIsLoginOpen] = useState(false);
   const [isEstablishmentOpen, setIsEstablishmentOpen] = useState(false);
@@ -27,6 +29,12 @@ export default function App() {
   const [leadInitialBenefit, setLeadInitialBenefit] = useState<string>('');
 
   const done = useCallback(() => setLoaded(true), []);
+  const introFinished = useCallback(() => setIntroDone(true), []);
+  // enquanto a abertura roda, a página por baixo não rola
+  useEffect(() => {
+    document.documentElement.style.overflow = loaded ? '' : 'hidden';
+    if (loaded && !location.hash) window.scrollTo(0, 0);
+  }, [loaded]);
 
   const scrollToContact = () => {
     const el = document.getElementById('contato');
@@ -40,7 +48,9 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#FAF8F5] text-[#17241F] flex flex-col relative">
-      <AnimatePresence>{!loaded && <Preloader key="pre" onDone={done} />}</AnimatePresence>
+      {/* 1º vídeo de abertura, 2º animação de entrada, depois o site */}
+      <AnimatePresence>{!introDone && <IntroVideo key="intro" onDone={introFinished} />}</AnimatePresence>
+      <AnimatePresence>{introDone && !loaded && <Preloader key="pre" onDone={done} />}</AnimatePresence>
       <CustomCursor />
       <ScrollProgress />
 

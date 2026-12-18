@@ -1,14 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, useInView } from 'motion/react';
-import { Phone, Globe, MapPin, ArrowUpRight, Copy, Check, Navigation } from 'lucide-react';
+import { Phone, MapPin, ArrowUpRight, Copy, Check, Navigation } from 'lucide-react';
 import { Eyebrow, SplitWords } from './fx';
 import { VyraSymbol } from './BrandLogos';
 
 /** Contatos oficiais (mesmos dos folders aprovados em 01/12). */
 const PHONE_LABEL = '(31) 3835-2645';
 const PHONE_TEL = 'tel:+553138352645';
-const SITE_LABEL = 'vyrabeneficios.com.br';
-const SITE_URL = 'https://vyrabeneficios.com.br';
 const ADDRESS_1 = 'Av. João Soares Silva, 21, loja 1';
 const ADDRESS_2 = 'Penha · Itabira/MG · 35900-062';
 const MAPS_QUERY = encodeURIComponent('Av. João Soares Silva, 21 - Penha, Itabira - MG, 35900-062');
@@ -120,18 +118,7 @@ export const ContactSection: React.FC = () => {
                 </button>
               </div>
             </Item>
-            <Item icon={<Globe className="w-[18px] h-[18px]" />} label="Site" delay={0.08}>
-              <a
-                href={SITE_URL}
-                target="_blank"
-                rel="noreferrer"
-                className="group inline-flex items-center gap-1.5 text-[17px] font-semibold text-[#17241F] hover:text-[#215CA6] transition-colors"
-              >
-                {SITE_LABEL}
-                <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </a>
-            </Item>
-            <Item icon={<MapPin className="w-[18px] h-[18px]" />} label="Endereço" delay={0.16}>
+            <Item icon={<MapPin className="w-[18px] h-[18px]" />} label="Endereço" delay={0.08}>
               <p className="text-[17px] font-semibold text-[#17241F] leading-snug">{ADDRESS_1}</p>
               <p className="text-sm text-[#4C5A54]">{ADDRESS_2}</p>
               <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mt-3 text-sm font-semibold text-[#215CA6]">

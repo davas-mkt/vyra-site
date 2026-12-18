@@ -28,6 +28,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenForm, onOpenLogin }) => {
     { label: 'Para colaboradores', href: '#beneficios' },
     { label: 'Cartões', href: '#cartoes' },
     { label: 'Para lojistas', href: '#estabelecimentos' },
+    { label: 'Fale conosco', href: '#onde-estamos' },
   ];
 
   // destaca o link da seção visível
@@ -97,7 +98,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenForm, onOpenLogin }) => {
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.href)}
                   onMouseEnter={() => setHoverIdx(i)}
-                  className={`relative px-3.5 py-2 text-sm font-medium rounded-full transition-colors duration-200 ${
+                  className={`relative px-2.5 xl:px-3.5 py-2 text-[13px] xl:text-sm font-medium whitespace-nowrap rounded-full transition-colors duration-200 ${
                     dark ? 'text-[#F5F2EE]/85 hover:text-[#F5F2EE]' : 'text-[#17241F]/80 hover:text-[#17241F]'
                   }`}
                 >
@@ -123,7 +124,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenForm, onOpenLogin }) => {
           <div className="hidden sm:flex items-center gap-2">
             <button
               onClick={onOpenLogin}
-              className={`px-3.5 py-2 text-sm font-semibold rounded-full transition-all flex items-center gap-1.5 cursor-pointer ${
+              className={`px-3 xl:px-3.5 py-2 text-sm font-semibold whitespace-nowrap rounded-full transition-all flex items-center gap-1.5 cursor-pointer ${
                 dark ? 'text-[#F5F2EE] hover:bg-[#F5F2EE]/12' : 'text-[#17241F] hover:bg-[#17241F]/5'
               }`}
             >
@@ -133,7 +134,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenForm, onOpenLogin }) => {
             <Magnetic strength={0.25}>
               <button
                 onClick={onOpenForm}
-                className={`shine px-5 py-2.5 rounded-full text-sm font-bold shadow-md hover:shadow-lg transition-colors flex items-center gap-2 group cursor-pointer ${
+                className={`shine px-4 xl:px-5 py-2.5 rounded-full text-sm font-bold whitespace-nowrap shadow-md hover:shadow-lg transition-colors flex items-center gap-2 group cursor-pointer ${
                   dark ? 'bg-[#F5F2EE] text-[#17241F] hover:bg-white' : 'bg-[#215CA6] text-[#F5F2EE] hover:bg-[#184A88]'
                 }`}
               >
