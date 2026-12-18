@@ -105,7 +105,7 @@ export const ContactSection: React.FC = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* contatos */}
-          <div className="lg:col-span-5 flex flex-col">
+          <div className="lg:col-span-6 flex flex-col">
             <Item icon={<Phone className="w-[18px] h-[18px]" />} label="Telefone">
               <div className="flex flex-wrap items-center gap-3">
                 <a href={PHONE_TEL} className="text-[17px] font-semibold text-[#17241F] hover:text-[#215CA6] transition-colors tabular-nums">
@@ -156,7 +156,7 @@ export const ContactSection: React.FC = () => {
             whileInView={{ opacity: 1, y: 0, scale: 1 }}
             viewport={{ once: true, margin: '-60px' }}
             transition={{ duration: 0.8, ease: [0.2, 0.9, 0.2, 1] }}
-            className="group lg:col-span-7 relative block aspect-[4/3] sm:aspect-[16/10] rounded-[28px] overflow-hidden border border-[#17241F]/8 shadow-[0_30px_60px_-40px_rgba(23,36,31,0.45)] bg-[#E9EEF5]"
+            className="group lg:col-span-6 relative block aspect-[3/2] sm:aspect-[16/10] w-full lg:max-w-[520px] lg:justify-self-end rounded-[28px] overflow-hidden border border-[#17241F]/8 shadow-[0_30px_60px_-40px_rgba(23,36,31,0.45)] bg-[#E9EEF5]"
           >
             {mapState !== 'blocked' ? (
               <iframe
