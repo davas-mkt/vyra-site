@@ -151,7 +151,6 @@ export const ConversationalForm: React.FC<ConversationalFormProps> = ({
                           value={formData.name}
                           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                           className="w-full pl-12 pr-4 py-4 rounded-2xl bg-[#F5F2EE] border border-[#17241F]/15 text-base focus:outline-hidden focus:border-[#215CA6] focus:ring-4 focus:ring-[#215CA6]/10 transition-shadow text-[#17241F] font-medium"
-                          autoFocus
                         />
                       </div>
                     </motion.div>
