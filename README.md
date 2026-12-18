@@ -15,10 +15,11 @@ Abre em http://localhost:3000.
 
 ## Publicar
 
-- `npm run build` gera a pasta `dist/` (é o que a Vercel usa).
+- Ao enviar alterações para `main`, o GitHub Actions compila o site e publica no GitHub Pages: https://davas-mkt.github.io/vyra-site/.
+- `npm run build` gera a pasta `dist/`.
 - `npm run build:single` gera um arquivo único em `dist-single/index.html`, útil para mandar o site por anexo.
 
-Na Vercel: Framework **Vite**, Build Command `npm run build`, Output Directory `dist`.
+Também pode ser publicado na Vercel com Framework **Vite**, Build Command `npm run build` e Output Directory `dist`.
 
 ## Onde mexer
 
