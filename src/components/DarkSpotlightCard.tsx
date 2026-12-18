@@ -5,6 +5,7 @@ import { SplitWords, useSpotlight } from './fx';
 
 export const DarkSpotlightCard: React.FC = () => {
   const [selectedPill, setSelectedPill] = useState<string | null>(null);
+  const [mobilePill, setMobilePill] = useState<string>('Alimentação');
   const spot = useSpotlight();
   const wordRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: wordRef, offset: ['start end', 'end start'] });
@@ -44,15 +45,15 @@ export const DarkSpotlightCard: React.FC = () => {
           </h2>
         </div>
 
-        <div className="relative w-full max-w-3xl mx-auto min-h-[420px] sm:min-h-[460px] flex items-center justify-center my-10">
+        <div className="relative w-full max-w-3xl mx-auto min-h-[300px] sm:min-h-[460px] flex items-center justify-center my-6 sm:my-10">
           {/* órbitas */}
           <motion.div
-            className="absolute w-[330px] h-[330px] sm:w-[420px] sm:h-[420px] rounded-full border border-dashed border-white/25"
+            className="absolute w-[280px] h-[280px] sm:w-[420px] sm:h-[420px] rounded-full border border-dashed border-white/25"
             animate={{ rotate: 360 }}
             transition={{ duration: 80, repeat: Infinity, ease: 'linear' }}
           />
           <motion.div
-            className="absolute w-[240px] h-[240px] sm:w-[300px] sm:h-[300px] rounded-full border border-white/15"
+            className="absolute w-[204px] h-[204px] sm:w-[300px] sm:h-[300px] rounded-full border border-white/15"
             animate={{ rotate: -360 }}
             transition={{ duration: 60, repeat: Infinity, ease: 'linear' }}
           >
@@ -70,7 +71,7 @@ export const DarkSpotlightCard: React.FC = () => {
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ type: 'spring', stiffness: 200, damping: 14, delay: pill.delay }}
-                className={`absolute ${pill.angle} ${on ? 'z-40' : 'z-20'}`}
+                className={`absolute hidden sm:block ${pill.angle} ${on ? 'z-40' : 'z-20'}`}
               >
                 {/* ocupa o lugar do rótulo fechado, para a posição não mudar */}
                 <div aria-hidden className="invisible px-4 py-2 text-xs sm:text-sm font-semibold flex items-center gap-1.5 border">
@@ -101,7 +102,7 @@ export const DarkSpotlightCard: React.FC = () => {
                       initial={false}
                       animate={{ height: on ? 'auto' : 0, opacity: on ? 1 : 0 }}
                       transition={{ height: { duration: 0.34, ease: [0.22, 1, 0.36, 1] }, opacity: { duration: on ? 0.28 : 0.12, delay: on ? 0.08 : 0 } }}
-                      className="block overflow-hidden"
+                      className={`block overflow-hidden ${on ? 'w-[214px]' : 'w-0'}`}
                     >
                       <span className="block w-[214px] text-[13px] leading-snug font-medium text-[#F5F2EE]/85 pt-1.5 pb-1">{pill.d}</span>
                     </motion.span>
@@ -116,14 +117,55 @@ export const DarkSpotlightCard: React.FC = () => {
             transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
             className="relative z-10"
           >
-            <PhysicalCard3D type="multicredito" size="sm" interactive flippable className="!w-[150px] sm:!w-[176px]" />
+            <PhysicalCard3D type="multicredito" size="sm" interactive flippable className="!w-[132px] sm:!w-[176px]" />
           </motion.div>
 
 
           <div className="absolute bottom-10 w-56 h-10 bg-black/25 rounded-full blur-2xl pointer-events-none" />
         </div>
 
-        <div ref={wordRef} className="mt-10">
+        {/* celular: etiquetas lado a lado e a explicação logo abaixo */}
+        <div className="sm:hidden -mt-2">
+          <div className="flex flex-wrap justify-center gap-2">
+            {orbitingConcepts.map((pill, i) => {
+              const on = mobilePill === pill.name;
+              return (
+                <motion.button
+                  key={pill.name}
+                  initial={{ opacity: 0, y: 8 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: 0.05 * i }}
+                  onClick={() => setMobilePill(pill.name)}
+                  aria-pressed={on}
+                  className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border text-[13px] font-semibold backdrop-blur-md transition-colors duration-300 ${
+                    on ? 'bg-[#F5F2EE] text-[#215CA6] border-[#F5F2EE]' : 'bg-white/10 text-[#F5F2EE] border-white/25'
+                  }`}
+                >
+                  <span className={`w-1.5 h-1.5 rounded-full ${on ? 'bg-[#215CA6]' : 'bg-white'}`} />
+                  {pill.name}
+                </motion.button>
+              );
+            })}
+          </div>
+          <div className="mt-4 mx-auto max-w-[320px] min-h-[64px] rounded-[20px] border border-white/40 bg-white/[0.14] backdrop-blur-md px-5 py-4 text-left">
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.p
+                key={mobilePill}
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.22 }}
+                className="text-[15px] leading-snug font-medium text-[#F5F2EE]/90"
+              >
+                <span className="block text-[11px] uppercase tracking-[0.14em] text-[#F5F2EE]/60 mb-1">{mobilePill}</span>
+                {orbitingConcepts.find((c) => c.name === mobilePill)?.d}
+              </motion.p>
+            </AnimatePresence>
+          </div>
+        </div>
+
+        <div ref={wordRef} className="mt-8 sm:mt-10">
           <p className="text-[#F5F2EE]/85 text-base sm:text-lg max-w-md mx-auto">Tudo isso em cada cartão Vyra.</p>
         </div>
       </div>
