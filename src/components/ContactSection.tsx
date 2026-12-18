@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { motion } from 'motion/react';
+import { motion, useInView } from 'motion/react';
 import { Phone, Globe, MapPin, ArrowUpRight, Copy, Check, Navigation } from 'lucide-react';
 import { Eyebrow, SplitWords } from './fx';
 import { VyraSymbol } from './BrandLogos';
@@ -65,17 +65,23 @@ export const ContactSection: React.FC = () => {
   // mapa real do Google; se o navegador bloquear (como na prévia), mostra o ilustrado
   const [mapState, setMapState] = useState<'loading' | 'ok' | 'blocked'>('loading');
   const loaded = useRef(false);
+  const mapRef = useRef<HTMLDivElement>(null);
+  // o iframe é lazy: só começa a carregar quando o mapa chega perto da tela
+  const mapInView = useInView(mapRef, { once: true, margin: '200px' });
   useEffect(() => {
     const onCsp = (e: SecurityPolicyViolationEvent) => {
-      if (/google/.test(e.blockedURI || '') || e.violatedDirective?.startsWith('frame-src') || e.effectiveDirective === 'frame-src') setMapState('blocked');
+      if (/google/.test(e.blockedURI || '') || e.effectiveDirective === 'frame-src' || e.violatedDirective?.startsWith('frame-src'))
+        setMapState('blocked');
     };
     document.addEventListener('securitypolicyviolation', onCsp);
-    const t = setTimeout(() => !loaded.current && setMapState('blocked'), 6000);
-    return () => {
-      document.removeEventListener('securitypolicyviolation', onCsp);
-      clearTimeout(t);
-    };
+    return () => document.removeEventListener('securitypolicyviolation', onCsp);
   }, []);
+  useEffect(() => {
+    if (!mapInView) return;
+    // margem generosa para conexões lentas; o tempo só conta depois que o mapa está visível
+    const t = setTimeout(() => !loaded.current && setMapState('blocked'), 12000);
+    return () => clearTimeout(t);
+  }, [mapInView]);
   const copyPhone = async () => {
     try {
       await navigator.clipboard.writeText(PHONE_LABEL);
@@ -145,6 +151,7 @@ export const ContactSection: React.FC = () => {
 
           {/* mapa */}
           <motion.div
+            ref={mapRef}
             initial={{ opacity: 0, y: 24, scale: 0.98 }}
             whileInView={{ opacity: 1, y: 0, scale: 1 }}
             viewport={{ once: true, margin: '-60px' }}
