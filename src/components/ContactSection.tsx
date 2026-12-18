@@ -97,13 +97,13 @@ export const ContactSection: React.FC = () => {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="head-block !mb-10 sm:!mb-12">
           <Eyebrow>Contato</Eyebrow>
-          <h2 className="font-display font-bold tracking-tight text-[30px] sm:text-[36px] leading-[1.1] text-[#17241F]">
+          <h2 className="h-section text-[#17241F]">
             <SplitWords text="Fale com a Vyra." />
           </h2>
-          <p className="text-base text-[#4C5A54] max-w-lg mx-auto [text-wrap:balance]">Passou aqui? Vyrou Benefício. Ligue ou venha até a nossa loja.</p>
+          <p className="lead mx-auto [text-wrap:balance]">Passou aqui? Vyrou Benefício. Ligue ou venha até a nossa loja.</p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center px-2 sm:px-4 lg:px-0">
           {/* contatos */}
           <div className="lg:col-span-6 flex flex-col">
             <Item icon={<Phone className="w-[18px] h-[18px]" />} label="Telefone">
