@@ -21,7 +21,7 @@ const SHOWCASE_CARDS: { id: CardType; name: string; subtitle: string }[] = [
 ];
 
 /** Celular: carrossel infinito. Três cópias da lista; ao chegar perto das pontas, volta para a cópia do meio sem animação. */
-const MobileCarousel: React.FC<{ selectedId: CardType | null; onSelect: (id: CardType) => void }> = ({ selectedId, onSelect }) => {
+const MobileCarousel: React.FC<{ selectedId: CardType | null; onSelect: (id: CardType, goToPanel?: boolean) => void }> = ({ selectedId, onSelect }) => {
   const track = useRef<HTMLDivElement>(null);
   const [center, setCenter] = useState(0);
   const pausedUntil = useRef(0);
@@ -81,8 +81,17 @@ const MobileCarousel: React.FC<{ selectedId: CardType | null; onSelect: (id: Car
           return (
             <button
               key={`${card.id}-${i}`}
-              onClick={() => {
+              onClick={(e) => {
                 pausedUntil.current = Date.now() + 10000;
+                const t = track.current;
+                if (!isCenter && t) {
+                  // cartão do lado: desliza até o meio e já vira o selecionado
+                  const r = e.currentTarget.getBoundingClientRect();
+                  const tr = t.getBoundingClientRect();
+                  t.scrollTo({ left: t.scrollLeft + (r.left + r.width / 2) - (tr.left + tr.width / 2), behavior: 'smooth' });
+                  onSelect(card.id, false);
+                  return;
+                }
                 onSelect(card.id);
               }}
               className="snap-center shrink-0 w-[44%] sm:w-[30%] flex flex-col items-center text-center outline-none"
@@ -114,10 +123,11 @@ export const ProductsShowcase: React.FC<ProductsShowcaseProps> = ({ onSelectProd
   const panelRef = useRef<HTMLDivElement>(null);
   const activeProduct = selectedId ? BENEFIT_PRODUCTS.find((p) => p.id === selectedId) || null : null;
 
-  const select = (id: CardType) => {
+  const select = (id: CardType, goToPanel = true) => {
     setSelectedId(id);
     // no celular a explicação fica abaixo dos cartões: leva a pessoa até ela
     if (window.innerWidth < 1024) {
+      if (!goToPanel) return;
       setTimeout(() => panelRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120);
     } else {
       // no computador: se o card abrir cortado embaixo, rola só o necessário para ele caber na tela
