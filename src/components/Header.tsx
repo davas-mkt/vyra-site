@@ -11,16 +11,13 @@ interface HeaderProps {
 
 export const Header: React.FC<HeaderProps> = ({ onOpenForm, onOpenLogin }) => {
   const [scrolled, setScrolled] = useState(false);
-  const [hidden, setHidden] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [hoverIdx, setHoverIdx] = useState<number | null>(null);
   const [active, setActive] = useState<string>('');
   const { scrollY } = useScroll();
 
   useMotionValueEvent(scrollY, 'change', (y) => {
-    const prev = scrollY.getPrevious() ?? 0;
     setScrolled(y > 40);
-    setHidden(y > 500 && y > prev && !mobileMenuOpen);
   });
 
   const navLinks = [
@@ -58,9 +55,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenForm, onOpenLogin }) => {
   const dark = !scrolled; // por cima do hero floresta
 
   return (
-    <motion.header
-      animate={{ y: hidden ? -110 : 0 }}
-      transition={{ duration: 0.45, ease: [0.2, 0.9, 0.2, 1] }}
+    <header
       className={`fixed top-0 left-0 right-0 z-50 transition-[background-color,padding,box-shadow,border-color] duration-500 ${
         scrolled
           ? 'bg-[#FAF8F5]/80 backdrop-blur-xl border-b border-[#17241F]/8 py-3 shadow-[0_8px_30px_-12px_rgba(23,36,31,0.18)]'
@@ -222,6 +217,6 @@ export const Header: React.FC<HeaderProps> = ({ onOpenForm, onOpenLogin }) => {
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.header>
+    </header>
   );
 };
