@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { motion, useMotionValue, useSpring, useTransform, useScroll } from 'motion/react';
+import { motion, useMotionValue, useSpring, useTransform, useScroll, useInView } from 'motion/react';
 import { CardStack3D } from './CardStack3D';
 import { ArrowRight, HeartHandshake } from 'lucide-react';
 import { Magnetic, SplitWords, DrawnCardShape } from './fx';
@@ -11,9 +11,12 @@ interface HeroProps {
   onOpenLeadForm?: () => void;
 }
 
-export const Hero: React.FC<HeroProps> = ({ ready = true, onOpenForm, onOpenLeadForm }) => {
+export const Hero: React.FC<HeroProps> = ({ ready: siteReady = true, onOpenForm, onOpenLeadForm }) => {
   const handleOpenForm = onOpenForm || onOpenLeadForm || (() => {});
   const ref = useRef<HTMLElement>(null);
+  // agora é a 2ª seção (depois do vídeo): as animações de entrada rodam quando ela aparece na tela
+  const heroInView = useInView(ref, { once: true, amount: 0.3 });
+  const ready = siteReady && heroInView;
 
   // parallax do mouse
   const mx = useMotionValue(0);
@@ -47,7 +50,7 @@ export const Hero: React.FC<HeroProps> = ({ ready = true, onOpenForm, onOpenLead
         mx.set((e.clientX - r.left) / r.width - 0.5);
         my.set((e.clientY - r.top) / r.height - 0.5);
       }}
-      className="relative min-h-[92vh] lg:min-h-screen bg-[#215CA6] text-[#F5F2EE] pt-36 sm:pt-44 lg:pt-48 pb-10 sm:pb-14 overflow-hidden flex flex-col justify-between grain"
+      className="relative min-h-[92vh] lg:min-h-screen bg-[#215CA6] text-[#F5F2EE] pt-28 sm:pt-36 lg:pt-40 pb-10 sm:pb-14 overflow-hidden flex flex-col justify-between grain"
     >
       {/* luz azul que acompanha o mouse */}
       <div className="absolute inset-0 pointer-events-none" style={{ background: 'linear-gradient(160deg, #2865B0 0%, #215CA6 50%, #1B5299 100%)' }} />
