@@ -3,6 +3,22 @@ import { motion, useInView } from 'motion/react';
 import introWebm from '../assets/intro-vyra.webm';
 import introMp4 from '../assets/intro-vyra.mp4';
 import introPoster from '../assets/intro-vyra-poster.jpg';
+import introVWebm from '../assets/intro-vyra-vertical.webm';
+import introVMp4 from '../assets/intro-vyra-vertical.mp4';
+import introVPoster from '../assets/intro-vyra-vertical-poster.jpg';
+
+const PORTRAIT = '(max-aspect-ratio: 4/5)';
+/** tela em pé (celular): usa a versão vertical do vídeo */
+const usePortrait = () => {
+  const [portrait, setPortrait] = useState(() => window.matchMedia(PORTRAIT).matches);
+  useEffect(() => {
+    const mq = window.matchMedia(PORTRAIT);
+    const on = () => setPortrait(mq.matches);
+    mq.addEventListener('change', on);
+    return () => mq.removeEventListener('change', on);
+  }, []);
+  return portrait;
+};
 
 /**
  * Convite para rolar: o "V" do símbolo da Vyra (dois paralelogramos) vira uma seta,
@@ -13,14 +29,14 @@ const ScrollCue: React.FC<{ onClick: () => void }> = ({ onClick }) => (
     type="button"
     onClick={onClick}
     aria-label="Descer para conhecer a Vyra"
-    className="group absolute bottom-1 sm:bottom-6 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2.5 px-5 py-2 cursor-pointer rounded-2xl focus:outline-hidden focus-visible:ring-2 focus-visible:ring-white/70"
+    className="group absolute bottom-6 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2.5 px-5 py-2 cursor-pointer rounded-2xl focus:outline-hidden focus-visible:ring-2 focus-visible:ring-white/70"
   >
-    <span className="hidden sm:block text-sm font-semibold text-[#F5F2EE]/85 group-hover:text-[#F5F2EE] transition-colors whitespace-nowrap">
+    <span className="text-[13px] sm:text-sm font-semibold text-[#F5F2EE]/85 group-hover:text-[#F5F2EE] transition-colors whitespace-nowrap">
       Conheça a Vyra
     </span>
     <span className="vyra-cue flex flex-col items-center gap-[3px] sm:gap-1 transition-transform duration-300 group-hover:translate-y-1">
       {[0, 1, 2].map((i) => (
-        <svg key={i} viewBox="0 0 40 16" className="w-5 sm:w-8 h-auto" fill="#F5F2EE" aria-hidden="true" style={{ animationDelay: `${i * 0.18}s` }}>
+        <svg key={i} viewBox="0 0 40 16" className="w-7 sm:w-8 h-auto" fill="#F5F2EE" aria-hidden="true" style={{ animationDelay: `${i * 0.18}s` }}>
           <path d="M0 0H10L19 16H9Z" />
           <path d="M40 0H30L21 16H31Z" />
         </svg>
@@ -38,6 +54,7 @@ export const IntroVideoSection: React.FC<{ ready: boolean }> = ({ ready }) => {
   const sectionRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const inView = useInView(sectionRef, { amount: 0.25 });
+  const portrait = usePortrait();
   const started = useRef(false);
 
   useEffect(() => {
@@ -53,27 +70,32 @@ export const IntroVideoSection: React.FC<{ ready: boolean }> = ({ ready }) => {
     } else {
       v.pause();
     }
-  }, [ready, inView]);
+  }, [ready, inView, portrait]);
 
   return (
     <section
       ref={sectionRef}
       id="inicio"
       aria-label="A Itacard agora é Vyra Benefícios"
-      className="relative overflow-hidden pt-[72px] sm:pt-20"
+      className={`relative overflow-hidden ${portrait ? 'h-[100svh]' : 'pt-[72px] sm:pt-20'}`}
       style={{ background: 'linear-gradient(180deg, #0F3E75 0%, #11437D 100%)' }}
     >
       <video
         ref={videoRef}
-        className="block mx-auto w-full aspect-video object-contain max-h-[calc(100svh-72px)] sm:max-h-[calc(100svh-80px)]"
-        poster={introPoster}
+        key={portrait ? 'v' : 'h'}
+        className={
+          portrait
+            ? 'absolute inset-0 w-full h-full object-cover'
+            : 'block mx-auto w-full aspect-video object-contain max-h-[calc(100svh-72px)] sm:max-h-[calc(100svh-80px)]'
+        }
+        poster={portrait ? introVPoster : introPoster}
         muted
         loop
         playsInline
         preload="auto"
       >
-        <source src={introWebm} type="video/webm" />
-        <source src={introMp4} type="video/mp4" />
+        <source src={portrait ? introVWebm : introWebm} type="video/webm" />
+        <source src={portrait ? introVMp4 : introMp4} type="video/mp4" />
       </video>
 
       <ScrollCue
@@ -94,6 +116,8 @@ const INTRO_SPEED = 1.5;
 export const IntroVideo: React.FC<{ onDone: () => void }> = ({ onDone }) => {
   const ref = useRef<HTMLVideoElement>(null);
   const finished = useRef(false);
+  // decide uma vez só: girar o celular no meio da abertura não reinicia o vídeo
+  const [portrait] = useState(() => window.matchMedia(PORTRAIT).matches);
   const [started, setStarted] = useState(false);
 
   const finish = () => {
@@ -123,8 +147,8 @@ export const IntroVideo: React.FC<{ onDone: () => void }> = ({ onDone }) => {
     >
       <video
         ref={ref}
-        className="w-full h-full object-contain"
-        poster={introPoster}
+        className={`w-full h-full ${portrait ? 'object-cover' : 'object-contain'}`}
+        poster={portrait ? introVPoster : introPoster}
         muted
         playsInline
         autoPlay
@@ -135,8 +159,8 @@ export const IntroVideo: React.FC<{ onDone: () => void }> = ({ onDone }) => {
         onError={finish}
         aria-label="A Itacard agora é Vyra Benefícios"
       >
-        <source src={introWebm} type="video/webm" />
-        <source src={introMp4} type="video/mp4" />
+        <source src={portrait ? introVWebm : introWebm} type="video/webm" />
+        <source src={portrait ? introVMp4 : introMp4} type="video/mp4" />
       </video>
 
       <motion.button

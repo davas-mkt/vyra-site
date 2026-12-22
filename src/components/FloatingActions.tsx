@@ -43,7 +43,7 @@ export const FloatingActions: React.FC<FloatingActionsProps> = ({
       >
         <span className="absolute inset-0 rounded-full bg-[#215CA6] animate-ping opacity-30" />
         <MessageCircle className="relative w-6 h-6" />
-        <span className="absolute right-full mr-3 px-3 py-1.5 rounded-xl bg-[#215CA6] text-white ring-1 ring-white/40 text-xs font-bold whitespace-nowrap opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 shadow-lg pointer-events-none">
+        <span className="hidden sm:block absolute right-full mr-3 px-3 py-1.5 rounded-xl bg-[#215CA6] text-white ring-1 ring-white/40 text-xs font-bold whitespace-nowrap opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 shadow-lg pointer-events-none">
           Fale com uma pessoa de verdade
         </span>
       </a>
