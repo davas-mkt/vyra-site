@@ -151,7 +151,7 @@ export const CustomCursor: React.FC = () => {
     <>
       {/* ponto: um cartão do símbolo */}
       <motion.div
-        className="fixed top-0 left-0 z-[200] pointer-events-none mix-blend-difference"
+        className="fixed top-0 left-0 z-[1000] pointer-events-none mix-blend-difference"
         style={{ x, y, translateX: '-50%', translateY: '-50%' }}
       >
         <motion.div animate={{ scale: down ? 0.6 : hovering ? 0 : 1, rotate: hovering ? 90 : 0 }} transition={{ duration: 0.25 }}>
@@ -160,7 +160,7 @@ export const CustomCursor: React.FC = () => {
       </motion.div>
       {/* anel que segue com atraso */}
       <motion.div
-        className="fixed top-0 left-0 z-[199] pointer-events-none will-change-transform"
+        className="fixed top-0 left-0 z-[999] pointer-events-none will-change-transform"
         style={{ x: tx, y: ty, translateX: '-50%', translateY: '-50%' }}
       >
         <motion.div
