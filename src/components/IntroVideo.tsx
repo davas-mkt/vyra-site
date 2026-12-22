@@ -5,6 +5,31 @@ import introMp4 from '../assets/intro-vyra.mp4';
 import introPoster from '../assets/intro-vyra-poster.jpg';
 
 /**
+ * Convite para rolar: o "V" do símbolo da Vyra (dois paralelogramos) vira uma seta,
+ * repetida em cascata, com a luz descendo de uma para a outra.
+ */
+const ScrollCue: React.FC<{ onClick: () => void }> = ({ onClick }) => (
+  <button
+    type="button"
+    onClick={onClick}
+    aria-label="Descer para conhecer a Vyra"
+    className="group absolute bottom-1 sm:bottom-6 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2.5 px-5 py-2 cursor-pointer rounded-2xl focus:outline-hidden focus-visible:ring-2 focus-visible:ring-white/70"
+  >
+    <span className="hidden sm:block text-sm font-semibold text-[#F5F2EE]/85 group-hover:text-[#F5F2EE] transition-colors whitespace-nowrap">
+      Conheça a Vyra
+    </span>
+    <span className="vyra-cue flex flex-col items-center gap-[3px] sm:gap-1 transition-transform duration-300 group-hover:translate-y-1">
+      {[0, 1, 2].map((i) => (
+        <svg key={i} viewBox="0 0 40 16" className="w-5 sm:w-8 h-auto" fill="#F5F2EE" aria-hidden="true" style={{ animationDelay: `${i * 0.18}s` }}>
+          <path d="M0 0H10L19 16H9Z" />
+          <path d="M40 0H30L21 16H31Z" />
+        </svg>
+      ))}
+    </span>
+  </button>
+);
+
+/**
  * Primeira seção do site: vídeo "A Itacard agora é Vyra".
  * Começa do início quando a animação de entrada termina, roda em loop
  * e pausa quando sai da tela. Mudo (exigência dos navegadores para tocar sozinho).
@@ -50,6 +75,10 @@ export const IntroVideoSection: React.FC<{ ready: boolean }> = ({ ready }) => {
         <source src={introWebm} type="video/webm" />
         <source src={introMp4} type="video/mp4" />
       </video>
+
+      <ScrollCue
+        onClick={() => sectionRef.current?.nextElementSibling?.scrollIntoView({ behavior: 'smooth' })}
+      />
     </section>
   );
 };

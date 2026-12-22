@@ -185,3 +185,13 @@
   text-wrap: pretty;
 }
 @media (min-width: 640px) { .lead { font-size: 18px; } }
+
+/* seta de rolagem da primeira seção: luz descendo pelos "V" da Vyra */
+@keyframes vyra-cue {
+  0%, 70%, 100% { opacity: 0.5; transform: translateY(-3px); }
+  30% { opacity: 1; transform: translateY(2px); }
+}
+.vyra-cue svg { opacity: 0.5; animation: vyra-cue 1.8s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .vyra-cue svg { animation: none; opacity: 0.9; }
+}
